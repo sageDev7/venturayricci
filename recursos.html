@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recursos Legales | Ventura & Ricci</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bordo: #6B0000;
+            --bordo-light: #8B0000;
+            --negro: #1A1A1A;
+            --gris-oscuro: #2C2C2C;
+            --gris-medio: #666666;
+            --gris-claro: #F8F8F8;
+            --blanco: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--negro);
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .section-header {
+            max-width: 800px;
+            margin: 0 auto 5rem;
+            text-align: center;
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--bordo);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--negro);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--gris-medio);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 1.5rem 0;
+            background: var(--bordo);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 3rem;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--blanco);
+            text-decoration: none;
+            letter-spacing: 3px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+            align-items: flex-start;
+        }
+
+        .logo-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--blanco);
+            font-weight: 500;
+            font-size: 0.875rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            position: relative;
+            padding-bottom: 2px;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--blanco);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--blanco);
+        }
+
+        /* HERO */
+        .hero {
+            height: 65vh;
+            min-height: 500px;
+            background: linear-gradient(135deg, rgba(107, 0, 0, 0.95), rgba(107, 0, 0, 0.85)), 
+                        url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=1600&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blanco);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=1600&q=80') center/cover;
+            filter: grayscale(100%);
+            z-index: 0;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(107, 0, 0, 0.92), rgba(107, 0, 0, 0.88));
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-label {
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            font-weight: 300;
+            line-height: 1.7;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* RECURSOS SECTION */
+        .recursos-section {
+            padding: 8rem 3rem;
+            background: var(--gris-claro);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .recursos-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1600&q=80') center/cover;
+            filter: grayscale(100%);
+            opacity: 0.03;
+            z-index: 0;
+            background-attachment: fixed;
+        }
+
+        .recursos-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(248, 248, 248, 0.96);
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .recursos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .recurso-card {
+            background: var(--blanco);
+            border-radius: 0;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 2px solid transparent;
+            border-top: 5px solid transparent;
+            position: relative;
+        }
+
+        .recurso-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(107, 0, 0, 0.15);
+            border-top-color: var(--bordo);
+        }
+
+        .recurso-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(107, 0, 0, 0.03) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .recurso-card:hover::after {
+            opacity: 1;
+        }
+
+        .recurso-header {
+            padding: 2.5rem 2rem 1.5rem;
+            background: linear-gradient(135deg, var(--gris-claro) 0%, var(--blanco) 100%);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .recurso-icon {
+            width: 75px;
+            height: 75px;
+            background: var(--bordo);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            color: var(--blanco);
+            box-shadow: 0 4px 15px rgba(107, 0, 0, 0.25);
+            transition: all 0.4s ease;
+        }
+
+        .recurso-card:hover .recurso-icon {
+            transform: rotate(360deg) scale(1.1);
+            box-shadow: 0 8px 25px rgba(107, 0, 0, 0.35);
+        }
+
+        .recurso-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--negro);
+        }
+
+        .recurso-tipo {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--bordo);
+            font-weight: 600;
+        }
+
+        .recurso-body {
+            padding: 2rem;
+        }
+
+        .recurso-descripcion {
+            color: var(--gris-oscuro);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .recurso-lista {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .recurso-lista li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--gris-claro);
+            color: var(--gris-oscuro);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .recurso-lista li:last-child {
+            border-bottom: none;
+        }
+
+        .recurso-lista li i {
+            color: var(--bordo);
+            font-size: 0.8rem;
+        }
+
+        .recurso-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--bordo);
+            color: var(--blanco);
+            padding: 0.9rem 1.8rem;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            border: 2px solid var(--bordo);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .recurso-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--blanco);
+            transition: left 0.4s ease;
+            z-index: 0;
+        }
+
+        .recurso-btn:hover::before {
+            left: 0;
+        }
+
+        .recurso-btn span,
+        .recurso-btn i {
+            position: relative;
+            z-index: 1;
+            transition: color 0.3s ease;
+        }
+
+        .recurso-btn:hover {
+            color: var(--bordo);
+        }
+
+        .recurso-btn i {
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .recurso-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        .recurso-link {
+            display: inline-block;
+            color: var(--bordo);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid transparent;
+        }
+
+        .recurso-link:hover {
+            border-bottom-color: var(--bordo);
+            opacity: 0.7;
+        }
+
+        .recurso-link i {
+            margin-left: 0.3rem;
+            font-size: 0.8rem;
+        }
+
+        /* FAQ ACCORDION */
+        .faq-container {
+            margin: 1.5rem 0;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--gris-claro);
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            padding: 1rem 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .faq-question:hover {
+            color: var(--bordo);
+        }
+
+        .faq-question span {
+            font-weight: 500;
+            color: var(--gris-oscuro);
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .faq-question:hover span {
+            color: var(--bordo);
+        }
+
+        .faq-question i {
+            color: var(--bordo);
+            font-size: 0.9rem;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 0 1rem 0;
+        }
+
+        .faq-answer p {
+            color: var(--gris-medio);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* CALCULADORAS */
+        .calculadora-section {
+            padding: 6rem 3rem;
+            background: var(--blanco);
+        }
+
+        .calculadora-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--gris-claro);
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .calc-title {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--negro);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--gris-oscuro);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--bordo);
+        }
+
+        .calc-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--bordo);
+            color: var(--blanco);
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .calc-btn:hover {
+            background: var(--bordo-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(107, 0, 0, 0.3);
+        }
+
+        .resultado {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: var(--blanco);
+            border-left: 4px solid var(--bordo);
+            display: none;
+        }
+
+        .resultado.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .resultado h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--bordo);
+        }
+
+        .resultado-valor {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--negro);
+            margin-bottom: 0.5rem;
+        }
+
+        .resultado-detalle {
+            font-size: 0.9rem;
+            color: var(--gris-medio);
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--bordo);
+            color: var(--blanco);
+            padding: 4rem 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1600&q=80') center/cover;
+            filter: grayscale(100%);
+            opacity: 0.08;
+            z-index: 0;
+        }
+
+        .footer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--blanco) 50%, transparent);
+            opacity: 0.3;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-info {
+            margin-bottom: 3rem;
+        }
+
+        .footer-info h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+
+        .footer-tagline {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.8;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .footer-info p {
+            margin-bottom: 0.7rem;
+            font-size: 0.95rem;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+
+        .footer-info p i {
+            margin-right: 0.5rem;
+            color: var(--blanco);
+            opacity: 0.7;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .footer-social a {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: var(--blanco);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.4s ease;
+        }
+
+        .footer-social a:hover {
+            background: var(--blanco);
+            color: var(--bordo);
+            transform: translateY(-8px) scale(1.1);
+            border-color: var(--blanco);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .footer-social i {
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 2.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            font-weight: 400;
+            position: relative;
+            padding-bottom: 3px;
+        }
+
+        .footer-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background: var(--blanco);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            letter-spacing: 1.5px;
+        }
+
+        .footer-links a:hover::after {
+            width: 100%;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding-top: 2rem;
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            font-weight: 300;
+            opacity: 0.8;
+        }
+
+        /* WHATSAPP BUTTON */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 35px;
+            right: 35px;
+            width: 65px;
+            height: 65px;
+            background: var(--bordo);
+            color: var(--blanco);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            text-decoration: none;
+            box-shadow: 0 6px 25px rgba(107, 0, 0, 0.5);
+            z-index: 999;
+            transition: all 0.4s ease;
+            border: 2px solid var(--bordo);
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.15);
+            background: var(--blanco);
+            color: var(--bordo);
+            box-shadow: 0 8px 30px rgba(107, 0, 0, 0.7);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .recursos-grid {
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+                gap: 2rem;
+            }
+
+            .nav-container {
+                padding: 0 2rem;
+            }
+
+            .nav-menu {
+                gap: 2rem;
+            }
+
+            .nav-menu a {
+                font-size: 0.8rem;
+                letter-spacing: 0.8px;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+                letter-spacing: 2.5px;
+            }
+
+            .logo-subtitle {
+                font-size: 0.6rem;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .nav-container {
+                padding: 0 1.5rem;
+            }
+
+            .logo {
+                font-size: 1.1rem;
+                letter-spacing: 2px;
+            }
+
+            .logo-subtitle {
+                font-size: 0.55rem;
+                letter-spacing: 1.5px;
+            }
+
+            .menu-toggle {
+                display: block;
+                order: 2;
+                margin-left: auto;
+                z-index: 1002;
+                position: relative;
+            }
+
+            .nav-menu {
+                position: fixed;
+                right: -100%;
+                top: 0;
+                flex-direction: column;
+                background: rgba(26, 26, 26, 0.98);
+                backdrop-filter: blur(10px);
+                width: 65%;
+                max-width: 320px;
+                height: 100vh;
+                text-align: center;
+                transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                box-shadow: -5px 0 30px rgba(0,0,0,0.5);
+                padding: 6rem 2rem 3rem 2rem;
+                gap: 0;
+                z-index: 1001;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-menu li {
+                margin: 1rem 0;
+                opacity: 0;
+                transform: translateX(30px);
+                animation: none;
+                width: 100%;
+            }
+
+            .nav-menu.active li {
+                animation: slideInRight 0.4s ease forwards;
+            }
+
+            .nav-menu.active li:nth-child(1) { animation-delay: 0.1s; }
+            .nav-menu.active li:nth-child(2) { animation-delay: 0.15s; }
+            .nav-menu.active li:nth-child(3) { animation-delay: 0.2s; }
+            .nav-menu.active li:nth-child(4) { animation-delay: 0.25s; }
+            .nav-menu.active li:nth-child(5) { animation-delay: 0.3s; }
+            .nav-menu.active li:nth-child(6) { animation-delay: 0.35s; }
+
+            @keyframes slideInRight {
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+
+            .nav-menu a {
+                color: var(--blanco);
+                font-size: 0.95rem;
+                letter-spacing: 1.2px;
+                padding: 0.3rem 0;
+                display: inline-block;
+                white-space: nowrap;
+            }
+
+            .nav-menu a::after {
+                left: 50%;
+                right: auto;
+                transform: translateX(-50%);
+            }
+
+            body::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.7);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.4s ease;
+                z-index: 1000;
+            }
+
+            body.menu-open::before {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            body.menu-open {
+                overflow: hidden;
+            }
+
+            .recursos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 1.5rem;
+                position: relative;
+            }
+
+            .logo {
+                font-size: 1rem;
+                text-align: center;
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+                letter-spacing: 2px;
+                align-items: center;
+            }
+
+            .logo-subtitle {
+                font-size: 0.6rem;
+                letter-spacing: 1.5px;
+            }
+
+            .menu-toggle {
+                display: block;
+                position: relative;
+                z-index: 1002;
+                margin-left: auto;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .hero {
+                min-height: 400px;
+            }
+
+            .recursos-section {
+                padding: 4rem 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .calculadora-section {
+                padding: 4rem 1.5rem;
+            }
+
+            .calculadora-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .whatsapp-btn {
+                width: 55px;
+                height: 55px;
+                font-size: 1.6rem;
+                bottom: 25px;
+                right: 25px;
+            }
+
+            .footer {
+                padding: 3rem 1.5rem 1.5rem;
+            }
+
+            .footer-info h3 {
+                font-size: 1.5rem;
+            }
+
+            .footer-tagline {
+                font-size: 0.75rem;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1.5rem;
+                align-items: center;
+            }
+
+            .footer-links a {
+                font-size: 0.8rem;
+            }
+
+            .footer-social {
+                gap: 1.2rem;
+            }
+
+            .footer-social a {
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                VENTURA & RICCI
+                <span class="logo-subtitle">ESTUDIO JURÍDICO</span>
+            </a>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">INICIO</a></li>
+                <li><a href="firma.html">NUESTRA FIRMA</a></li>
+                <li><a href="servicios.html">ÁREAS DE PRÁCTICA</a></li>
+                <li><a href="publicaciones.html">JURISPRUDENCIA</a></li>
+                <li><a href="recursos.html" class="active">RECURSOS LEGALES</a></li>
+                <li><a href="contacto.html">CONTACTO</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-label">HERRAMIENTAS ÚTILES</p>
+            <h1>Recursos Legales</h1>
+            <p>Herramientas, calculadoras y enlaces útiles para facilitar su gestión legal</p>
+        </div>
+    </section>
+
+    <!-- RECURSOS -->
+    <section class="recursos-section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">Herramientas Útiles</p>
+                <h2 class="section-title">Recursos para Clientes</h2>
+                <p class="subtitle">Ponemos a su disposición herramientas y recursos que le ayudarán a comprender mejor sus derechos y obligaciones legales.</p>
+            </div>
+
+            <div class="recursos-grid">
+                <!-- Recurso 1: Enlaces Oficiales -->
+                <div class="recurso-card">
+                    <div class="recurso-header">
+                        <div class="recurso-icon">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <h3>Enlaces Oficiales</h3>
+                        <p class="recurso-tipo">Organismos Públicos</p>
+                    </div>
+                    <div class="recurso-body">
+                        <p class="recurso-descripcion">Acceso directo a los principales organismos públicos y sitios gubernamentales.</p>
+                        <ul class="recurso-lista">
+                            <li><i class="fas fa-chevron-right"></i> <a href="https://www.argentina.gob.ar/justicia" target="_blank" class="recurso-link">Ministerio de Justicia</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="https://www.csjn.gov.ar" target="_blank" class="recurso-link">Corte Suprema de Justicia</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="https://www.afip.gob.ar" target="_blank" class="recurso-link">AFIP - Administración Federal</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="https://www.boletinoficial.gob.ar" target="_blank" class="recurso-link">Boletín Oficial</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="https://www.argentina.gob.ar/trabajo" target="_blank" class="recurso-link">Ministerio de Trabajo</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Recurso 2: Normativa -->
+                <div class="recurso-card">
+                    <div class="recurso-header">
+                        <div class="recurso-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h3>Normativa Legal</h3>
+                        <p class="recurso-tipo">Códigos y Leyes</p>
+                    </div>
+                    <div class="recurso-body">
+                        <p class="recurso-descripcion">Consulte los principales códigos y leyes de la República Argentina.</p>
+                        <ul class="recurso-lista">
+                            <li><i class="fas fa-chevron-right"></i> <a href="http://servicios.infoleg.gob.ar/infolegInternet/anexos/235000-239999/235975/norma.htm" target="_blank" class="recurso-link">Código Civil y Comercial</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="http://servicios.infoleg.gob.ar/infolegInternet/anexos/15000-19999/16546/texact.htm" target="_blank" class="recurso-link">Código Penal</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="http://servicios.infoleg.gob.ar/infolegInternet/anexos/20000-24999/25552/texact.htm" target="_blank" class="recurso-link">Ley de Contrato de Trabajo</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="http://servicios.infoleg.gob.ar/infolegInternet/anexos/0-4999/638/texact.htm" target="_blank" class="recurso-link">Ley de Defensa del Consumidor</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="http://servicios.infoleg.gob.ar/infolegInternet/anexos/15000-19999/18771/texact.htm" target="_blank" class="recurso-link">Ley de Sociedades Comerciales</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Recurso 3: Consultas Rápidas -->
+                <div class="recurso-card">
+                    <div class="recurso-header">
+                        <div class="recurso-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <h3>Consultas Frecuentes</h3>
+                        <p class="recurso-tipo">FAQ Legal</p>
+                    </div>
+                    <div class="recurso-body">
+                        <p class="recurso-descripcion">Respuestas a las preguntas más frecuentes en distintas áreas del derecho.</p>
+                        <div class="faq-container">
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <span>¿Cómo inicio un reclamo laboral?</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Para iniciar un reclamo laboral debe: 1) Enviar carta documento o telegrama intimando el pago de conceptos adeudados. 2) Aguardar respuesta o vencimiento del plazo. 3) Iniciar demanda ante la Justicia del Trabajo con patrocinio letrado. Es fundamental conservar toda documentación: recibos de sueldo, certificado de trabajo, y prueba de la relación laboral.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <span>¿Qué es una sucesión?</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>La sucesión es el proceso judicial mediante el cual se transmiten los bienes, derechos y obligaciones de una persona fallecida a sus herederos. Incluye la declaratoria de herederos (si no hay testamento) o apertura del testamento, inventario de bienes, pago de deudas y partición de la herencia entre los herederos.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <span>¿Cómo constituyo una sociedad?</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Para constituir una sociedad debe: 1) Elegir el tipo societario (SRL, SA, SAS, etc.). 2) Redactar el estatuto o contrato social. 3) Realizar aportes de capital. 4) Inscribir la sociedad en IGJ o Registro Público de Comercio. 5) Obtener CUIT. Le recomendamos asesoramiento profesional para elegir la estructura más conveniente según su actividad.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <span>¿Qué hacer ante un despido?</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Ante un despido debe: 1) Enviar telegrama laboral rechazando el despido si lo considera injustificado. 2) Intimar el pago de indemnización y entrega de certificados. 3) Si no hay acuerdo, iniciar reclamo judicial dentro de los 2 años. La indemnización incluye: antigüedad, preaviso, integración mes, SAC y vacaciones proporcionales. Puede haber incrementos si el trabajo no estaba registrado.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <span>¿Cómo reclamo por productos defectuosos?</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>Para reclamar por productos defectuosos: 1) Conserve el producto, comprobante de compra y garantía. 2) Realice reclamo escrito al comercio (dentro de los 3 meses de garantía legal). 3) Si no hay solución, reclame ante Defensa del Consumidor de su jurisdicción. 4) Puede iniciar demanda judicial. La empresa debe reparar, cambiar el producto o devolver el dinero. En caso de daños, puede reclamar indemnización.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="contacto.html" class="recurso-btn" style="margin-top: 1.5rem;">
+                            <span>Realizar Consulta</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Recurso 4: Trámites Online -->
+                <div class="recurso-card">
+                    <div class="recurso-header">
+                        <div class="recurso-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <h3>Trámites en Línea</h3>
+                        <p class="recurso-tipo">Gestiones Digitales</p>
+                    </div>
+                    <div class="recurso-body">
+                        <p class="recurso-descripcion">Realice trámites y gestiones desde la comodidad de su hogar.</p>
+                        <ul class="recurso-lista">
+                            <li><i class="fas fa-chevron-right"></i> <a href="https://www.argentina.gob.ar/justicia/derechofacil/aplicalaley" target="_blank" class="recurso-link">Denuncias Online</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="https://www.argentina.gob.ar/anses" target="_blank" class="recurso-link">ANSES - Turnos y Consultas</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="https://www.argentina.gob.ar/interior/renaper" target="_blank" class="recurso-link">RENAPER - DNI y Pasaporte</a></li>
+                            <li><i class="fas fa-chevron-right"></i> <a href="https://www.argentina.gob.ar/justicia/convoca" target="_blank" class="recurso-link">Registro de Mediadores</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Recurso 5: Defensa del Consumidor -->
+                <div class="recurso-card">
+                    <div class="recurso-header">
+                        <div class="recurso-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Defensa del Consumidor</h3>
+                        <p class="recurso-tipo">Derechos del Consumidor</p>
+                    </div>
+                    <div class="recurso-body">
+                        <p class="recurso-descripcion">Información y recursos para proteger sus derechos como consumidor.</p>
+                        <ul class="recurso-lista">
+                            <li><i class="fas fa-chevron-right"></i> <a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor" target="_blank" class="recurso-link">Dirección Nacional</a></li>
+                            <li><i class="fas fa-chevron-right"></i> Garantías y devoluciones</li>
+                            <li><i class="fas fa-chevron-right"></i> Reclamos por servicios</li>
+                            <li><i class="fas fa-chevron-right"></i> Productos defectuosos</li>
+                            <li><i class="fas fa-chevron-right"></i> Publicidad engañosa</li>
+                        </ul>
+                        <a href="contacto.html" class="recurso-btn">
+                            <span>Asesoramiento</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Recurso 6: Modelos de Documentos -->
+                <div class="recurso-card">
+                    <div class="recurso-header">
+                        <div class="recurso-icon">
+                            <i class="fas fa-file-contract"></i>
+                        </div>
+                        <h3>Modelos de Documentos</h3>
+                        <p class="recurso-tipo">Templates Legales</p>
+                    </div>
+                    <div class="recurso-body">
+                        <p class="recurso-descripcion">Plantillas y modelos de documentos legales de uso frecuente.</p>
+                        <ul class="recurso-lista">
+                            <li><i class="fas fa-chevron-right"></i> Carta documento</li>
+                            <li><i class="fas fa-chevron-right"></i> Telegrama de renuncia</li>
+                            <li><i class="fas fa-chevron-right"></i> Intimación de pago</li>
+                            <li><i class="fas fa-chevron-right"></i> Contrato de alquiler</li>
+                            <li><i class="fas fa-chevron-right"></i> Poder general</li>
+                        </ul>
+                        <a href="contacto.html" class="recurso-btn">
+                            <span>Solicitar Modelo</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALCULADORA -->
+    <section class="calculadora-section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">Herramienta Práctica</p>
+                <h2 class="section-title">Calculadora de Indemnización Laboral</h2>
+                <p class="subtitle">Estime el monto aproximado de su indemnización por despido sin causa.</p>
+            </div>
+
+            <div class="calculadora-container">
+                <h3 class="calc-title">Calculadora Estimativa</h3>
+                <form id="calcForm">
+                    <div class="form-group">
+                        <label for="salario">Mejor Remuneración Mensual Bruta ($)</label>
+                        <input type="number" id="salario" placeholder="Ej: 500000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="antiguedad">Antigüedad (años completos)</label>
+                        <input type="number" id="antiguedad" placeholder="Ej: 5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="meses">Meses adicionales</label>
+                        <select id="meses">
+                            <option value="0">0 meses</option>
+                            <option value="1">1 mes</option>
+                            <option value="2">2 meses</option>
+                            <option value="3">3 meses</option>
+                            <option value="4">4 meses</option>
+                            <option value="5">5 meses</option>
+                            <option value="6">6 meses</option>
+                            <option value="7">7 meses</option>
+                            <option value="8">8 meses</option>
+                            <option value="9">9 meses</option>
+                            <option value="10">10 meses</option>
+                            <option value="11">11 meses</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="calc-btn">Calcular Indemnización</button>
+                </form>
+
+                <div class="resultado" id="resultado">
+                    <h4>Resultado Estimativo</h4>
+                    <div class="resultado-valor" id="resultadoValor"></div>
+                    <div class="resultado-detalle">
+                        <strong>Importante:</strong> Este cálculo es estimativo y no incluye otros conceptos como SAC proporcional, vacaciones no gozadas, o indemnización sustitutiva de preaviso. Para un cálculo preciso, consulte con un profesional.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <h3>VENTURA & RICCI</h3>
+                <p class="footer-tagline">Estudio Jurídico</p>
+                <p><i class="fas fa-map-marker-alt"></i>Av. Corrientes 1234, Piso 8° - C.A.B.A., Argentina</p>
+                <p><i class="fas fa-phone"></i>Tel: +54 11 4567-8900</p>
+                <p><i class="fas fa-envelope"></i>contacto@venturaricci.com.ar</p>
+            </div>
+
+            <div class="footer-social">
+                <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+
+            <div class="footer-links">
+                <a href="index.html">Inicio</a>
+                <a href="firma.html">Nuestra Firma</a>
+                <a href="servicios.html">Áreas de Práctica</a>
+                <a href="publicaciones.html">Jurisprudencia</a>
+                <a href="recursos.html">Recursos Legales</a>
+                <a href="contacto.html">Contacto</a>
+            </div>
+
+            <div class="footer-links">
+                <a href="#">Aviso Legal</a>
+                <a href="#">Política de Privacidad</a>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Ventura & Ricci. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP BUTTON -->
+    <a href="https://wa.me/5491145678900" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const body = document.body;
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            body.classList.toggle('menu-open');
+        });
+
+        // Close mobile menu when clicking on overlay
+        body.addEventListener('click', (e) => {
+            if (body.classList.contains('menu-open') && 
+                !navMenu.contains(e.target) && 
+                !menuToggle.contains(e.target)) {
+                navMenu.classList.remove('active');
+                body.classList.remove('menu-open');
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        const navLinks = document.querySelectorAll('.nav-menu a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                body.classList.remove('menu-open');
+            });
+        });
+
+        // Calculadora de Indemnización
+        document.getElementById('calcForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const salario = parseFloat(document.getElementById('salario').value);
+            const antiguedad = parseInt(document.getElementById('antiguedad').value);
+            const meses = parseInt(document.getElementById('meses').value);
+
+            // Calcular años totales (con fracción si hay más de 3 meses)
+            let aniosComputable = antiguedad;
+            if (meses >= 3) {
+                aniosComputable += 1;
+            }
+
+            // Mínimo 2 meses según LCT
+            if (aniosComputable < 2) {
+                aniosComputable = 2;
+            }
+
+            // Cálculo: 1 mes de sueldo por año
+            const indemnizacion = salario * aniosComputable;
+
+            // Mostrar resultado
+            const resultadoDiv = document.getElementById('resultado');
+            const resultadoValor = document.getElementById('resultadoValor');
+
+            resultadoValor.textContent = '$' + indemnizacion.toLocaleString('es-AR', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+
+            resultadoDiv.classList.add('active');
+
+            // Scroll suave al resultado
+            resultadoDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const isActive = faqItem.classList.contains('active');
+                
+                // Cerrar todos los items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Abrir el clickeado si no estaba activo
+                if (!isActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
